@@ -1,6 +1,6 @@
 cask "digger" do
-  version "0.1.1"
-  sha256 "76e54bfeb324458e33787c273ef3f3770430aa9aee71094cfe2d7c3171a3ba50"
+  version "0.1.2"
+  sha256 "6cd87726032ecc04e1e9bd3a8fb00c0305c9767b44343cbc44aadebd1e7d2c96"
 
   url "https://github.com/telungit/Digger/releases/download/v#{version}/Digger.dmg"
   name "Digger"

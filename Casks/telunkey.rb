@@ -1,6 +1,6 @@
 cask "telunkey" do
-  version "2.2.7"
-  sha256 "a0d2aa136f4a6b90827a434044ff8bd3a5e4e87db40e78a82705475ae7c11f55"
+  version "2.2.8"
+  sha256 "89c6d3bed000bb459c38fddde384327c2560eb17d958b11503f8424fde413438"
 
   url "https://github.com/telungit/TelunKey/releases/download/v#{version}/TelunKey.dmg"
   name "TelunKey"

@@ -4,8 +4,10 @@
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
+import subprocess
 import sys
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
@@ -16,8 +18,31 @@ CASK_PATH = Path(__file__).resolve().parents[1] / "Casks" / "telunkey.rb"
 TAG_PATTERN = r"v([0-9]+(?:\.[0-9]+){1,3})"
 
 
+def github_token():
+    for name in ("GH_TOKEN", "GITHUB_TOKEN"):
+        value = os.environ.get(name, "").strip()
+        if value:
+            return value
+    try:
+        result = subprocess.run(
+            ["gh", "auth", "token"],
+            capture_output=True,
+            text=True,
+            timeout=5,
+            check=False,
+        )
+    except OSError:
+        return ""
+    return result.stdout.strip() if result.returncode == 0 else ""
+
+
 def open_url(url):
-    return urlopen(Request(url, headers={"User-Agent": "TelunKey-Homebrew"}), timeout=60)
+    headers = {"User-Agent": "TelunKey-Homebrew"}
+    if url.startswith("https://api.github.com/"):
+        token = github_token()
+        if token:
+            headers["Authorization"] = f"Bearer {token}"
+    return urlopen(Request(url, headers=headers), timeout=60)
 
 
 def release_asset(release, name, tag):

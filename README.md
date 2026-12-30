@@ -8,10 +8,10 @@ TelunKey 官方维护的独立 Homebrew tap，安装包来自 [TelunKey 的公�
 
 ```bash
 brew update
-brew install --cask telungit/tap/telunkey
+brew install --cask telungit/tap/telunkey && open -a TelunKey
 ```
 
-安装完成后，从“应用程序”打开 TelunKey。首次运行仍需在系统设置中授予辅助功能权限；屏幕录制权限用于窗口缩略图，不授权时显示应用图标。
+安装并打开后，跟随首次配置向导完成授权即可：macOS 27.3 及以上在「系统设置 > 隐私与安全 > 系统与App保护覆盖」中选择「覆盖系统保护」（旧版 macOS 为「辅助功能」）；录屏权限为可选，仅用于窗口缩略图，不授权时显示应用图标。
 
 当前发行包尚未经过 Apple 公证。配方会在安装完成后对本次安装的 `TelunKey.app` 自动执行 `xattr -dr com.apple.quarantine`，无需用户单独运行修复命令。此操作仅针对该应用，不关闭系统 Gatekeeper，且支持自定义 `--appdir`。
 

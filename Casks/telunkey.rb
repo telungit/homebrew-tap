@@ -1,6 +1,6 @@
 cask "telunkey" do
-  version "2.2.19"
-  sha256 "e6b1afb59e633c7db8c43b8879b490e866dedf455b9394e1103ba9298ee81143"
+  version "2.2.20"
+  sha256 "68bef63380df91a1fc7f08051a48477cd59fec1b1a5888b296350a407112d2cb"
 
   url "https://github.com/telungit/TelunKey/releases/download/v#{version}/TelunKey.dmg"
   name "TelunKey"
@@ -30,10 +30,12 @@ cask "telunkey" do
   uninstall quit: "com.telunkey.TelunKey"
 
   caveats <<~EOS
-    On first launch, grant Accessibility permission in System Settings:
-      System Settings > Privacy & Security > Accessibility
+    Launch TelunKey to open the setup wizard:
+      open -a TelunKey
 
-    Screen Recording permission is optional, required only for real-time window thumbnails:
-      System Settings > Privacy & Security > Screen Recording
+    On first launch, grant permission in System Settings > Privacy & Security:
+      - macOS 27.3+: System & App Protection Override (choose Override System Protections)
+      - Earlier macOS: Accessibility
+      - Optional: Screen & System Audio Recording (for live window thumbnails)
   EOS
 end
